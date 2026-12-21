@@ -778,7 +778,7 @@
       <svg class="ico" style="flex-shrink:0"><use href="#ico-bulb"/></svg>
       <div>
         <div style="font-size:16px;color:var(--gold);letter-spacing:.05em;font-weight:600;text-transform:uppercase">Guide pratique</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:4px;font-style:italic">Mode d'emploi : balnéo, plaque cuisson, télé Molotov, radiateurs…</div>
+        <div id="guide-resume" style="font-size:13px;color:var(--muted);margin-top:4px;font-style:italic">Mode d'emploi : balnéo, plaque cuisson, télé Molotov, radiateurs…</div>
       </div>
     </a>
   </div>
@@ -1064,6 +1064,7 @@ const APPARTS = {
   evasion:    { nom:"Évasion",          com:"L'Évasion Balnéo & Sauna",adr:"Rue Jeanne, 62600 Berck-sur-Mer",              res:"Rue Jeanne",  zone:"jeanne"    },
   rotonde:    { nom:"Rotonde",          com:"La Rotonde du Bien-être", adr:"Rue Jeanne, 62600 Berck-sur-Mer",              res:"Rue Jeanne",  zone:"jeanne"    },
   patio:      { nom:"Patio",            com:"Patio Romantique Chic",   adr:"Rue Jeanne, 62600 Berck-sur-Mer",              res:"Rue Jeanne",  zone:"jeanne"    },
+  secretdesamants:{ nom:"Le Secret",   com:"Le Secret des Amants",    adr:"23 Rue Jeanne, 62600 Berck-sur-Mer",           res:"Rue Jeanne",  zone:"jeanne"    },
   helene:     { nom:"Studio Hélène",    com:"Repos et détente 150 mètres plage",           adr:"42 rue du Docteur Victor Ménard, 62600 Berck-sur-Mer", res:"Berck-sur-Mer", zone:"marechal" }
 };
 
@@ -1072,6 +1073,9 @@ const APPARTS = {
    Un appart sans entrée ici = message "à compléter"
 -----------------------------------------------------------*/
 const DATA = {
+  secretdesamants: {
+    acces: "L'appartement est situé au 23 rue Jeanne, à Berck.\nIl se trouve au 1er étage, sans ascenseur.\nPour votre sécurité, une caméra filme l'entrée de l'immeuble."
+  },
   // Plus d'entrée hardcodée ici : tout passe par APPART_INFO + blocs communs (linge, plaque, cafetières, radiateur)
   helene: {
     acces: "Accès par boîte à clés — voir le détail ci-dessous.",
@@ -1111,6 +1115,8 @@ $('apCom').textContent = '';
 $('apAddr').textContent = ap.adr;
 $('hdrTitle').textContent = 'Princesse d\'Opale';
 $('hdrSub').textContent = apTitre + ' · ' + ap.res;
+
+if (apKey === 'secretdesamants') $('guide-resume').textContent = 'Le secret, sauna & musique Bluetooth, balnéo, plaque cuisson…';
 
 /* Présentation adaptée pour les logements gérés en conciergerie (ex : Studio Hélène) */
 if (apKey === 'helene') {
@@ -1439,6 +1445,14 @@ const POUBELLES = {
       { couleur: 'Jaune', note: 'emballages, plastiques, papiers' }
     ]
   },
+  secretdesamants: {
+    lieu: 'Poubelles juste en face de l’entrée de l’immeuble',
+    chemin: 'En sortant de l’immeuble, traversez : les containers sont en face',
+    bacs: [
+      { couleur: 'Gris', note: 'ordures ménagères' },
+      { couleur: 'Jaune', note: 'emballages, plastiques, papiers' }
+    ]
+  },
   evasion: {
     lieu: 'Poubelles juste en face de l’entrée de l’immeuble',
     chemin: 'En sortant de l’immeuble, traversez : les containers sont en face',
@@ -1555,6 +1569,19 @@ const APPART_INFO = {
     equipements: ['🍳 Cuisine complète : plaque vitro-céramique, four, micro-ondes, réfrigérateur, lave-vaisselle','Machine à laver','Douche','🛁 Baignoire balnéo double (2 places)','Machine à café (1 Senseo + 1 à filtre) + bouilloire','📺 Télévision Molotov','🌿 Mini balcon','🌊 Vue mer à travers la Grande Roue'],
     fournis: ['Draps de lit','Serviettes','Café','Thé','Gels douche / shampoings'],
     proximite: ['Plage et Grande Roue','Casino','Mini-golf','Golf','Visite des phoques'],
+    transport: '5 min à pied de la gare routière'
+  },
+  // Le Secret des Amants (23 rue Jeanne) — fiche créée le 21/12/2026
+  // Règle Claudine : dire « pièce secrète », jamais « chambre » ; aucun indice sur la porte ni sur le jeu.
+  // À confirmer : WiFi, linge, télé (Molotov ou antenne), modèle et boutons de la balnéo, animaux.
+  secretdesamants: {
+    typeLogement: 'Love room 2 personnes · adultes uniquement',
+    etage: '1er étage',
+    ascenseur: false,
+    parking: 'Dans la rue (payant 1er mai → 30 sept + vacances Toussaint — 1re heure gratuite). Parking du stade gratuit à proximité, ou abonnement Prestopark 20 €/semaine.',
+    videoParking: 'https://www.youtube.com/watch?v=HVP1-x_L478',
+    equipements: ['🗝️ Une pièce secrète… à vous de la trouver','🧖 Sauna avec musique Bluetooth','🛁 Baignoire balnéo','Balançoire','Douche','🍳 Cuisine : plaque, four, micro-ondes, réfrigérateur, lave-vaisselle','Machine à café (1 Senseo + 1 à filtre) + bouilloire','Machine à laver','📺 Télévision'],
+    proximite: ['Casino','Plage grande roue (été)','Mini-golf','Golf','Visite des phoques'],
     transport: '5 min à pied de la gare routière'
   },
   escapade: {
@@ -2095,7 +2122,7 @@ function copy(txt, btn){
   // Apparts où l'option « lits séparés » n'a pas de sens :
   // - 1 seul lit double, pas de séparation possible (cocon, apolove, miniloveroom)
   // - logement 2 personnes max où la question ne se pose pas (maisonnette)
-  const noLitsSepares = ['cocon','apolove','miniloveroom','maisonnette'].includes(apKey);
+  const noLitsSepares = ['secretdesamants','cocon','apolove','miniloveroom','maisonnette'].includes(apKey);
   const litsSeparesBlock = noLitsSepares ? '' : `
       <div class="meta" style="color:var(--gold-light);margin-top:10px">
         ✨ <strong>Vous êtes 2 et souhaitez dormir en lits séparés&nbsp;?</strong><br>
@@ -2168,7 +2195,7 @@ function copy(txt, btn){
       <div class="card">
         <div class="name">✅ Draps &amp; serviettes inclus</div>
         <div class="meta">Le linge de lit et de toilette est <strong>fourni</strong> dans votre appartement.</div>
-        <div class="meta" style="color:var(--muted);font-size:13px;margin-top:6px">Voir l'item <strong>Check-in / Check-out</strong> pour l'option lits séparés (+10 €).</div>
+        ${apKey === 'secretdesamants' ? '' : `<div class="meta" style="color:var(--muted);font-size:13px;margin-top:6px">Voir l'item <strong>Check-in / Check-out</strong> pour l'option lits séparés (+10 €).</div>`}
       </div>
     `;
   } else {
@@ -3083,6 +3110,57 @@ async function envoyerSignalement(){
     `;
   }
 
+  // ----- Le Secret des Amants : présentation de la pièce secrète + rappel balnéo
+  const secretCard = apKey === 'secretdesamants' ? `
+    <div class="faq-group">
+      <div class="faq-group-title"><span class="em">🗝️</span> Le secret</div>
+      <div class="card" style="border-color:var(--gold)">
+        <div class="name">Partez à la recherche du secret…</div>
+        <div class="meta">Cet appartement cache une <strong>pièce secrète</strong>. À vous deux de découvrir comment y entrer ! Le jeu est <strong>inclus</strong> dans votre séjour et <strong>facultatif</strong> : prenez votre temps, ou gardez le mystère.</div>
+        <div class="meta" style="color:var(--gold-light);margin-top:8px">🤫 Si vous trouvez, ne dévoilez rien : laissez la surprise aux prochains amoureux.</div>
+      </div>
+    </div>
+  ` : '';
+  const balneoSecretCard = apKey === 'secretdesamants' ? `
+    <div class="faq-group">
+      <div class="faq-group-title"><span class="em">🛁</span> Balnéo</div>
+      <div class="card">
+        <div class="name">Avant d'activer les bulles</div>
+        <div class="meta">Remplissez la baignoire <strong>jusqu'au-dessus de la dernière buse</strong> (la plus haute). Ne démarrez jamais les jets sans eau.</div>
+        <div class="meta" style="margin-top:6px">Si un bouton se bloque, <strong>ne forcez pas</strong> : signalez-le-nous, nous nous en occupons.</div>
+      </div>
+    </div>
+  ` : '';
+
+  // ----- Sauna — mode d'emploi + musique Bluetooth (Le Secret des Amants) — dicté par Claudine le 21/12/2026
+  const saunaCard = apKey === 'secretdesamants' ? `
+    <div class="faq-group">
+      <div class="faq-group-title"><span class="em">🧖</span> Sauna</div>
+      <div class="card">
+        <div class="name">Allumer le sauna</div>
+        <ol style="margin:8px 0;padding-left:20px;font-size:14px;line-height:1.6">
+          <li>Entrez dans le sauna et <strong>touchez l'écran</strong>.</li>
+          <li>Appuyez sur le bouton <strong>POWER</strong>, <strong>en bas à droite</strong>.</li>
+          <li>Réglez la <strong>température</strong> avec les touches <strong>+</strong> et <strong>−</strong>.</li>
+          <li>Réglez la <strong>durée</strong> (timer) avec les touches <strong>+</strong> et <strong>−</strong>. ✅</li>
+        </ol>
+      </div>
+      <div class="card">
+        <div class="name">🎵 Écouter votre musique dans le sauna</div>
+        <ol style="margin:8px 0;padding-left:20px;font-size:14px;line-height:1.6">
+          <li>Sur l'écran du sauna, appuyez sur le bouton <strong>Bluetooth</strong>, <strong>en bas à gauche</strong>.</li>
+          <li>Sur votre téléphone, ouvrez <strong>Réglages</strong>, puis <strong>Bluetooth</strong>, et activez-le.</li>
+          <li>Choisissez <strong>BT_SAUNA_5216</strong> dans la liste et validez.</li>
+          <li>Lancez votre musique : elle sort dans le sauna. 🎶</li>
+        </ol>
+      </div>
+      <div class="card">
+        <div class="name">💧 Pour en profiter en toute sécurité</div>
+        <div class="meta">Buvez de l'eau avant et après, et sortez dès que vous ne vous sentez pas bien. Sauna déconseillé aux femmes enceintes et en cas de problème cardiaque.</div>
+      </div>
+    </div>
+  ` : '';
+
   // * Télé Molotov déconnectée (un voyageur précédent y a connecté son téléphone) :
   // reconnecter la télé au WiFi de l'appart — demande Claudine 13/10/2026, tous les apparts Molotov
   const wifiTv = WIFI_BY_SLUG[apKey];
@@ -3247,7 +3325,7 @@ async function envoyerSignalement(){
 
   if (!apFaq.length) {
     // Pas de FAQ Trello — on affiche quand même Molotov + Plaque + Radiateur + Balnéo
-    box.innerHTML = electriciteCard + molotovCard + plaqueCard + balneoCard + radiateurCard;
+    box.innerHTML = secretCard + saunaCard + electriciteCard + molotovCard + plaqueCard + balneoCard + balneoSecretCard + radiateurCard;
     return;
   }
 
@@ -3296,7 +3374,7 @@ async function envoyerSignalement(){
   }
 
   /* Rendu : Molotov + Plaque + Balnéo + Radiateur en tête, puis FAQ Trello groupée par thème */
-  let html = electriciteCard + molotovCard + plaqueCard + balneoCard + radiateurCard;
+  let html = secretCard + saunaCard + electriciteCard + molotovCard + plaqueCard + balneoCard + balneoSecretCard + radiateurCard;
   for (const g of GROUPS) {
     if (!groups[g.id].length) continue;
     html += `<div class="faq-group">
@@ -3338,7 +3416,7 @@ async function envoyerSignalement(){
   // Apparts avec lit bébé / chaise haute disponibles
   const BABY_GEAR = ['facemer','terrasse'];
   // Apparts sans option « lits séparés » (1 seul lit double, ou 2 personnes max)
-  const NO_LITS_SEPARES_FAQ = ['cocon','apolove','miniloveroom','maisonnette'];
+  const NO_LITS_SEPARES_FAQ = ['secretdesamants','cocon','apolove','miniloveroom','maisonnette'];
   const dogsAllowed = !NO_DOGS.includes(apKey);
   const hasBabyGear = BABY_GEAR.includes(apKey);
   const hasLitsSepares = !NO_LITS_SEPARES_FAQ.includes(apKey);
@@ -3412,7 +3490,10 @@ async function envoyerSignalement(){
   ];
 
   // Version Airbnb : pas de renvoi vers la réservation directe
-  const QR_AFF = AIRBNB ? QR.filter(x => !x.q.startsWith('Je veux revenir')) : QR;
+  // Le Secret des Amants : pas de réponse télé tant que Molotov n'est pas confirmé ; pas de question bébé (adultes uniquement)
+  const QR_AFF = QR
+    .filter(x => !(AIRBNB && x.q.startsWith('Je veux revenir')))
+    .filter(x => !(apKey === 'secretdesamants' && (x.em === '📺' || x.em === '👶')));
   const html = QR_AFF.map(({em,q,r}) => `
     <div class="card">
       <div class="name">${em} ${q}</div>
@@ -3519,7 +3600,7 @@ async function envoyerSignalement(){
     'facemer':'Face Mer','grandlarge':'Grand Large',
     'miniloveroom':'Mini Love Room','grandeloveroom':'Grande Love Room',
     'jeanne':'Jeanne','evasion':'Évasion','rotonde':'Rotonde','patio':'Patio',
-    'terrasse':'Terrasse','maisonnette':'Maisonnette'
+    'terrasse':'Terrasse','maisonnette':'Maisonnette','secretdesamants':'Le Secret des Amants'
   };
   const slugQuestionnaire = SLUG_LIVRET_VERS_QUESTIONNAIRE[apKey] || apKey;
   // URL du questionnaire voyageurs (skill questionnaire-berck) — GitHub Pages stable
