@@ -1189,6 +1189,7 @@ const WIFI_BY_SLUG = {
   maisonnette: { reseau:'TP link 2DA2 5G', password:'59725954' },
   // 23 rue Jeanne (Évasion + Jeanne — même immeuble, même WiFi)
   evasion:   { reseau:'TP-LINK _6322', password:'83968280' },
+  secretdesamants: { reseau:'TP-LINK _6322', password:'83968280' }, // même WiFi que l'Évasion (Claudine 22/12/2026)
   jeanne:    { reseau:'TP-LINK _6322', password:'83968280' },
   // 17 rue Maréchal Juin — Grande Roue : vraie box Orange installée récemment (carte WiFi sur Trello, 03/09/2026).
   // Confirmé par Claudine le 23/09/2026 : c'est CE réseau qui fait foi, pas le « tp link 81CA » des anciens
@@ -1573,14 +1574,15 @@ const APPART_INFO = {
   },
   // Le Secret des Amants (23 rue Jeanne) — fiche créée le 21/12/2026
   // Règle Claudine : dire « pièce secrète », jamais « chambre » ; aucun indice sur la porte ni sur le jeu.
-  // À confirmer : WiFi, linge, télé (Molotov ou antenne), modèle et boutons de la balnéo, animaux.
+  // À confirmer : télé (Molotov ou antenne), animaux.
   secretdesamants: {
     typeLogement: 'Love room 2 personnes · adultes uniquement',
     etage: '1er étage',
     ascenseur: false,
     parking: 'Dans la rue (payant 1er mai → 30 sept + vacances Toussaint — 1re heure gratuite). Parking du stade gratuit à proximité, ou abonnement Prestopark 20 €/semaine.',
     videoParking: 'https://www.youtube.com/watch?v=HVP1-x_L478',
-    equipements: ['🗝️ Une pièce secrète… à vous de la trouver','🧖 Sauna avec musique Bluetooth','🛁 Baignoire balnéo','Balançoire','Douche','🍳 Cuisine : plaque, four, micro-ondes, réfrigérateur, lave-vaisselle','Machine à café (1 Senseo + 1 à filtre) + bouilloire','Machine à laver','📺 Télévision'],
+    equipements: ['🗝️ Une pièce secrète… à vous de la trouver','🧖 Sauna avec musique Bluetooth','🛁 Balnéo Spalina Cetana (2 places face à face)','Balançoire','Douche','🍳 Cuisine : plaque, four, micro-ondes, réfrigérateur, lave-vaisselle','Machine à café (1 Senseo + 1 à filtre) + bouilloire','Machine à laver','📺 Télévision'],
+    fournis: ['Draps de lit','Serviettes'],
     proximite: ['Casino','Plage grande roue (été)','Mini-golf','Golf','Visite des phoques'],
     transport: '5 min à pied de la gare routière'
   },
@@ -1924,6 +1926,9 @@ function copy(txt, btn){
 }
 
 /* ----- ACCÈS --------------------------------------------- */
+// Heure d'arrivée : 17h partout, sauf Le Secret des Amants à 16h (Claudine 22/12/2026)
+const HEURE_ARRIVEE = apKey === 'secretdesamants' ? '16h' : '17h';
+const HEURE_CODE = apKey === 'secretdesamants' ? '15h45' : '16h30'; // envoi du code de la boîte à clés
 (function renderAcces(){
   // Priorité 1 : texte manuel dans DATA
   // Priorité 2 : template Beds24 scrubbé
@@ -2052,7 +2057,7 @@ function copy(txt, btn){
     <p>${body}</p>
     ${videosHtml ? '<h3>🎬 Vidéos &amp; parking</h3>' + videosHtml : ''}
     <div class="todo" style="background:rgba(212,175,94,.08);border-color:var(--gold-line);color:var(--gold-light);margin-top:16px">
-      🔒 <strong>Sécurité :</strong> le code de la boîte à clé (et le digicode si besoin) vous sera transmis par <strong>message le jour de votre arrivée à 16h30</strong> — ou à <strong>13h30</strong> si vous avez choisi l'option <em>check-in anticipé</em>.
+      🔒 <strong>Sécurité :</strong> le code de la boîte à clé (et le digicode si besoin) vous sera transmis par <strong>message le jour de votre arrivée à ${HEURE_CODE}</strong> — ou à <strong>13h30</strong> si vous avez choisi l'option <em>check-in anticipé</em>.
     </div>
   `;
 })();
@@ -2149,7 +2154,7 @@ function copy(txt, btn){
   $('checkin-data').innerHTML = `
     <h3>🕐 Arrivée — check-in</h3>
     <div class="card">
-      <div class="name">À partir de 17h</div>
+      <div class="name">À partir de ${HEURE_ARRIVEE}</div>
       <div class="meta">Nous vous transmettons le code de la boîte à clé quelques jours avant votre arrivée.</div>
       <div class="meta" style="color:var(--gold-light);margin-top:8px">
         ✨ <strong>Check-in anticipé</strong> possible dès 14h sur demande.<br>Supplément&nbsp;: ${tarifOption} €.
@@ -3040,7 +3045,7 @@ async function envoyerSignalement(){
 
   // ----- Balnéo Spalina (Cetana ou Indra Wave selon appart (marque Spalina))
   // Cetana = 2 places face à face · Indra Wave = 2 personnes (modèle compact)
-  const BALNEO_CETANA = ['balneo','cocon','rotonde','patio','evasion','granderoue','escapade']; // granderoue confirmé par Claudine le 23/09/2026 · escapade = mêmes boutons que Grande Roue/Balnéo/Patio/Rotonde (Claudine 23/10/2026)
+  const BALNEO_CETANA = ['secretdesamants','balneo','cocon','rotonde','patio','evasion','granderoue','escapade']; // granderoue confirmé par Claudine le 23/09/2026 · escapade = mêmes boutons que Grande Roue/Balnéo/Patio/Rotonde (Claudine 23/10/2026)
   const BALNEO_INDRAWAVE = ['apolove','miniloveroom','grandeloveroom'];
   let balneoCard = '';
   if (BALNEO_CETANA.includes(apKey) || BALNEO_INDRAWAVE.includes(apKey)) {
@@ -3110,7 +3115,7 @@ async function envoyerSignalement(){
     `;
   }
 
-  // ----- Le Secret des Amants : présentation de la pièce secrète + rappel balnéo
+  // ----- Le Secret des Amants : présentation de la pièce secrète
   const secretCard = apKey === 'secretdesamants' ? `
     <div class="faq-group">
       <div class="faq-group-title"><span class="em">🗝️</span> Le secret</div>
@@ -3121,19 +3126,16 @@ async function envoyerSignalement(){
       </div>
     </div>
   ` : '';
-  const balneoSecretCard = apKey === 'secretdesamants' ? `
-    <div class="faq-group">
-      <div class="faq-group-title"><span class="em">🛁</span> Balnéo</div>
-      <div class="card">
-        <div class="name">Avant d'activer les bulles</div>
-        <div class="meta">Remplissez la baignoire <strong>jusqu'au-dessus de la dernière buse</strong> (la plus haute). Ne démarrez jamais les jets sans eau.</div>
-        <div class="meta" style="margin-top:6px">Si un bouton se bloque, <strong>ne forcez pas</strong> : signalez-le-nous, nous nous en occupons.</div>
-      </div>
-    </div>
-  ` : '';
 
-  // ----- Sauna — mode d'emploi + musique Bluetooth (Le Secret des Amants) — dicté par Claudine le 21/12/2026
-  const saunaCard = apKey === 'secretdesamants' ? `
+  // ----- Sauna — mode d'emploi + musique Bluetooth — dicté par Claudine le 21/12/2026
+  // Même sauna au Secret des Amants, à l'Évasion et à la Rotonde (Claudine 22/12/2026).
+  // Nom Bluetooth connu seulement pour le Secret des Amants : compléter SAUNA_BT pour les deux autres.
+  const SAUNA_ECRAN = ['secretdesamants','evasion','rotonde'];
+  const SAUNA_BT = { secretdesamants: 'BT_SAUNA_5216' };
+  const saunaBt = SAUNA_BT[apKey]
+    ? `Choisissez <strong>${SAUNA_BT[apKey]}</strong> dans la liste et validez.`
+    : `Choisissez dans la liste le nom qui commence par <strong>BT_SAUNA</strong> et validez.`;
+  const saunaCard = SAUNA_ECRAN.includes(apKey) ? `
     <div class="faq-group">
       <div class="faq-group-title"><span class="em">🧖</span> Sauna</div>
       <div class="card">
@@ -3150,7 +3152,7 @@ async function envoyerSignalement(){
         <ol style="margin:8px 0;padding-left:20px;font-size:14px;line-height:1.6">
           <li>Sur l'écran du sauna, appuyez sur le bouton <strong>Bluetooth</strong>, <strong>en bas à gauche</strong>.</li>
           <li>Sur votre téléphone, ouvrez <strong>Réglages</strong>, puis <strong>Bluetooth</strong>, et activez-le.</li>
-          <li>Choisissez <strong>BT_SAUNA_5216</strong> dans la liste et validez.</li>
+          <li>${saunaBt}</li>
           <li>Lancez votre musique : elle sort dans le sauna. 🎶</li>
         </ol>
       </div>
@@ -3325,7 +3327,7 @@ async function envoyerSignalement(){
 
   if (!apFaq.length) {
     // Pas de FAQ Trello — on affiche quand même Molotov + Plaque + Radiateur + Balnéo
-    box.innerHTML = secretCard + saunaCard + electriciteCard + molotovCard + plaqueCard + balneoCard + balneoSecretCard + radiateurCard;
+    box.innerHTML = secretCard + saunaCard + electriciteCard + molotovCard + plaqueCard + balneoCard + radiateurCard;
     return;
   }
 
@@ -3374,7 +3376,7 @@ async function envoyerSignalement(){
   }
 
   /* Rendu : Molotov + Plaque + Balnéo + Radiateur en tête, puis FAQ Trello groupée par thème */
-  let html = secretCard + saunaCard + electriciteCard + molotovCard + plaqueCard + balneoCard + balneoSecretCard + radiateurCard;
+  let html = secretCard + saunaCard + electriciteCard + molotovCard + plaqueCard + balneoCard + radiateurCard;
   for (const g of GROUPS) {
     if (!groups[g.id].length) continue;
     html += `<div class="faq-group">
