@@ -1102,7 +1102,11 @@ const qs = new URLSearchParams(location.search);
 const AIRBNB = ['airbnb','abnb'].includes((qs.get('src') || '').toLowerCase());
 if (AIRBNB) document.body.classList.add('airbnb');
 const AIRBNB_MSG = `<div class="meta" style="font-size:12px;margin-top:8px">📩 <strong>Faites votre demande dans la messagerie Airbnb</strong> : nous vous confirmons la disponibilité et les modalités.</div>`;
-const apKey = (qs.get('a') || 'kitesurf').toLowerCase();
+// L'appartement Jeanne est devenu Le Secret des Amants (Claudine 23/12/2026) : le QR code « Cœur de Berck »
+// resté sur place (?a=jeanne) ouvre donc le livret du Secret des Amants.
+const ANCIENS_LOGEMENTS = { jeanne: 'secretdesamants' };
+const apDemande = (qs.get('a') || 'kitesurf').toLowerCase();
+const apKey = ANCIENS_LOGEMENTS[apDemande] || apDemande;
 const ap = APPARTS[apKey] || APPARTS.kitesurf;
 const apData = DATA[apKey] || {};
 const zone = ZONES[ap.zone];
@@ -3530,7 +3534,7 @@ async function envoyerSignalement(){
   // Groupe les apparts par résidence, exclut celui en cours
   const groups = {};
   for (const [key, a] of Object.entries(APPARTS)) {
-    if (key === apKey) continue;
+    if (key === apKey || ANCIENS_LOGEMENTS[key]) continue;
     if (!groups[a.res]) groups[a.res] = [];
     groups[a.res].push({ key, ...a });
   }
