@@ -1574,7 +1574,7 @@ const APPART_INFO = {
   },
   // Le Secret des Amants (23 rue Jeanne) — fiche créée le 21/12/2026
   // Règle Claudine : dire « pièce secrète », jamais « chambre » ; aucun indice sur la porte ni sur le jeu.
-  // À confirmer : télé (Molotov ou antenne), animaux.
+  // Télé par antenne, 1 animal maximum, poubelles et parking confirmés (Claudine 23/12/2026).
   secretdesamants: {
     typeLogement: 'Love room 2 personnes · adultes uniquement',
     etage: '1er étage',
@@ -3213,8 +3213,8 @@ async function envoyerSignalement(){
       </div>
     ` : '';
 
-  // TV antenne hertzienne (pas de Molotov) : Jeanne + Évasion
-  const TV_ANTENNE = ['jeanne','evasion'];
+  // TV antenne hertzienne (pas de Molotov) : Jeanne + Évasion + Le Secret des Amants
+  const TV_ANTENNE = ['jeanne','evasion','secretdesamants'];
   let molotovCard = '';
   if (TV_ANTENNE.includes(apKey)) {
     molotovCard = `
@@ -3451,12 +3451,12 @@ async function envoyerSignalement(){
     },
     {
       em:'📺', q:'Comment regarder la télé ?',
-      r: apKey==='helene' ? `La télévision de ce studio n'est pas équipée de Molotov. Allumez-la et utilisez les chaînes de la TNT avec la télécommande.` : `Toutes nos télés sont équipées de <strong>Molotov</strong> (chaînes en direct + replay). Voir l'item <strong>Guide équipements</strong> pour la procédure complète, et le <strong>guide PDF illustré</strong>.`
+      r: apKey==='helene' ? `La télévision de ce studio n'est pas équipée de Molotov. Allumez-la et utilisez les chaînes de la TNT avec la télécommande.` : ['jeanne','evasion','secretdesamants'].includes(apKey) ? `La télévision est branchée sur une <strong>antenne TNT classique</strong> : allumez-la et choisissez votre chaîne avec la télécommande.` : `Toutes nos télés sont équipées de <strong>Molotov</strong> (chaînes en direct + replay). Voir l'item <strong>Guide équipements</strong> pour la procédure complète, et le <strong>guide PDF illustré</strong>.`
     },
     {
       em:'🐶', q:'Peut-on venir avec son chien ?',
       r: dogsAllowed
-        ? `${apKey==='helene' ? `Oui, chat ou chien sont acceptés 🐾 — supplément de 22 € par animal (à valider sur Airbnb). Merci d'annoncer la venue de votre compagnon à l'avance.` : `Sur demande au moment de la réservation. Précisez-le-nous, certains logements sont plus adaptés que d'autres aux animaux. Un supplément ménage peut être demandé pour les races qui perdent beaucoup de poils.`}`
+        ? `${apKey==='helene' ? `Oui, chat ou chien sont acceptés 🐾 — supplément de 22 € par animal (à valider sur Airbnb). Merci d'annoncer la venue de votre compagnon à l'avance.` : apKey==='secretdesamants' ? `Oui, <strong>un animal maximum</strong> est accepté dans ce logement 🐾 — supplément de ${AIRBNB ? '25 € pour tout le séjour' : '20 € pour tout le séjour sur Booking'}. Merci de nous prévenir de sa venue à l'avance.` : `Sur demande au moment de la réservation. Précisez-le-nous, certains logements sont plus adaptés que d'autres aux animaux. Un supplément ménage peut être demandé pour les races qui perdent beaucoup de poils.`}`
         : `❌ Désolée, <strong>les chiens ne sont pas acceptés</strong> dans ce logement. Pour un séjour avec votre animal, nous avons d'autres appartements adaptés — n'hésitez pas à nous demander la liste !`
     },
     {
@@ -3492,10 +3492,10 @@ async function envoyerSignalement(){
   ];
 
   // Version Airbnb : pas de renvoi vers la réservation directe
-  // Le Secret des Amants : pas de réponse télé tant que Molotov n'est pas confirmé ; pas de question bébé (adultes uniquement)
+  // Le Secret des Amants : pas de question bébé (adultes uniquement)
   const QR_AFF = QR
     .filter(x => !(AIRBNB && x.q.startsWith('Je veux revenir')))
-    .filter(x => !(apKey === 'secretdesamants' && (x.em === '📺' || x.em === '👶')));
+    .filter(x => !(apKey === 'secretdesamants' && x.em === '👶'));
   const html = QR_AFF.map(({em,q,r}) => `
     <div class="card">
       <div class="name">${em} ${q}</div>
