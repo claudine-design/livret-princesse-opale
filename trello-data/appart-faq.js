@@ -39,8 +39,8 @@ window.TRELLO_FAQ = {
                        "desc":  "Bonjour,\n\nmerci pour votre message 🙏\n\nLa bouilloire électrique a toujours bien fonctionné est-ce que elle est bien dans sa base lorsque vous appuyez sur le bouton ?\n\nBelle journée à vous \n\nClaudine"
                    },
                    {
-                       "name":  "J\u0027ai besoin de sel poivre...",
-                       "desc":  "Bonjour,\n\nÀ votre arrivée, nous mettons à disposition un panier d’accueil comprenant les produits de base pour vous dépanner dès le début du séjour. Ensuite, comme indiqué dans l’annonce, il appartient aux voyageurs de racheter ce dont ils ont besoin selon leurs habitudes et leur consommation.\n\nBien à vous 🙏"
+                       "name":  "Sel, poivre, huile : à prévoir",
+                       "desc":  "Les condiments (sel, poivre, huile, vinaigre, épices) ne sont pas fournis : pensez à les apporter ou à les acheter sur place.\n\nLe panier d’accueil contient seulement quelques produits pour vous dépanner à l’arrivée (café, thé, sucre…)."
                    }
                ],
     "apolove":  [
@@ -89,8 +89,8 @@ window.TRELLO_FAQ = {
                         "desc":  "Bonjour,\n\nmerci pour votre message 🙏\n\nLa bouilloire électrique a toujours bien fonctionné est-ce que elle est bien dans sa base lorsque vous appuyez sur le bouton ?\n\nBelle journée à vous \n\nClaudine"
                     },
                     {
-                        "name":  "J\u0027ai besoin de sel poivre...",
-                        "desc":  "Bonjour,\n\nÀ votre arrivée, nous mettons à disposition un panier d’accueil comprenant les produits de base pour vous dépanner dès le début du séjour. Ensuite, comme indiqué dans l’annonce, il appartient aux voyageurs de racheter ce dont ils ont besoin selon leurs habitudes et leur consommation.\n\nBien à vous 🙏"
+                        "name":  "Sel, poivre, huile : à prévoir",
+                        "desc":  "Les condiments (sel, poivre, huile, vinaigre, épices) ne sont pas fournis : pensez à les apporter ou à les acheter sur place.\n\nLe panier d’accueil contient seulement quelques produits pour vous dépanner à l’arrivée (café, thé, sucre…)."
                     },
                     {
                         "name":  "Nettoyage balnéo 1 fois par mois",
@@ -149,8 +149,8 @@ window.TRELLO_FAQ = {
                        "desc":  "Bonjour,\n\nmerci pour votre message 🙏\n\nLa bouilloire électrique a toujours bien fonctionné est-ce que elle est bien dans sa base lorsque vous appuyez sur le bouton ?\n\nBelle journée à vous \n\nClaudine"
                    },
                    {
-                       "name":  "J\u0027ai besoin de sel poivre...",
-                       "desc":  "Bonjour,\n\nÀ votre arrivée, nous mettons à disposition un panier d’accueil comprenant les produits de base pour vous dépanner dès le début du séjour. Ensuite, comme indiqué dans l’annonce, il appartient aux voyageurs de racheter ce dont ils ont besoin selon leurs habitudes et leur consommation.\n\nBien à vous 🙏"
+                       "name":  "Sel, poivre, huile : à prévoir",
+                       "desc":  "Les condiments (sel, poivre, huile, vinaigre, épices) ne sont pas fournis : pensez à les apporter ou à les acheter sur place.\n\nLe panier d’accueil contient seulement quelques produits pour vous dépanner à l’arrivée (café, thé, sucre…)."
                    },
                    {
                        "name":  "Stationnement payant",
@@ -259,8 +259,8 @@ window.TRELLO_FAQ = {
                       "desc":  "Bonjour,\n\nmerci pour votre message 🙏\n\nLa bouilloire électrique a toujours bien fonctionné est-ce que elle est bien dans sa base lorsque vous appuyez sur le bouton ?\n\nBelle journée à vous \n\nClaudine"
                   },
                   {
-                      "name":  "J\u0027ai besoin de sel poivre...",
-                      "desc":  "Bonjour,\n\nÀ votre arrivée, nous mettons à disposition un panier d’accueil comprenant les produits de base pour vous dépanner dès le début du séjour. Ensuite, comme indiqué dans l’annonce, il appartient aux voyageurs de racheter ce dont ils ont besoin selon leurs habitudes et leur consommation.\n\nBien à vous 🙏"
+                      "name":  "Sel, poivre, huile : à prévoir",
+                      "desc":  "Les condiments (sel, poivre, huile, vinaigre, épices) ne sont pas fournis : pensez à les apporter ou à les acheter sur place.\n\nLe panier d’accueil contient seulement quelques produits pour vous dépanner à l’arrivée (café, thé, sucre…)."
                   },
                   {
                       "name":  "La télé ne fonctionne pas  tout s\u0027éteint au bout de 3 minutes",
@@ -289,8 +289,8 @@ window.TRELLO_FAQ = {
                         "desc":  "Bonjour,\n\nmerci pour votre message 🙏\n\nLa bouilloire électrique a toujours bien fonctionné est-ce que elle est bien dans sa base lorsque vous appuyez sur le bouton ?\n\nBelle journée à vous \n\nClaudine"
                     },
                     {
-                        "name":  "J\u0027ai besoin de sel poivre...",
-                        "desc":  "Bonjour,\n\nÀ votre arrivée, nous mettons à disposition un panier d’accueil comprenant les produits de base pour vous dépanner dès le début du séjour. Ensuite, comme indiqué dans l’annonce, il appartient aux voyageurs de racheter ce dont ils ont besoin selon leurs habitudes et leur consommation.\n\nBien à vous 🙏"
+                        "name":  "Sel, poivre, huile : à prévoir",
+                        "desc":  "Les condiments (sel, poivre, huile, vinaigre, épices) ne sont pas fournis : pensez à les apporter ou à les acheter sur place.\n\nLe panier d’accueil contient seulement quelques produits pour vous dépanner à l’arrivée (café, thé, sucre…)."
                     }
                 ],
     "surf":  [
@@ -315,8 +315,8 @@ window.TRELLO_FAQ = {
                      "desc":  "Voici un tuto \n\nhttps://youtu.be/RiPQg9s1CBc?si=d4wRz3WqhDDrLh2D\n\nAllumer la télé \n-  appuyer sur le bouton maison \n - dirigez-vous vers les paramètres en haut à droite c\u0027est une roue crantée \n- vous avez une option réseau cliquez dessus mettre en marche le wifi \n- vous devez voir les réseaux apparaître sélectionnez sur le bon réseau \n- mettre le mot de passe ensuite cliquer sur entrée"
                  },
                  {
-                     "name":  "J\u0027ai besoin de sel poivre...",
-                     "desc":  "Bonjour,\n\nÀ votre arrivée, nous mettons à disposition un panier d’accueil comprenant les produits de base pour vous dépanner dès le début du séjour. Ensuite, comme indiqué dans l’annonce, il appartient aux voyageurs de racheter ce dont ils ont besoin selon leurs habitudes et leur consommation.\n\nBien à vous 🙏"
+                     "name":  "Sel, poivre, huile : à prévoir",
+                     "desc":  "Les condiments (sel, poivre, huile, vinaigre, épices) ne sont pas fournis : pensez à les apporter ou à les acheter sur place.\n\nLe panier d’accueil contient seulement quelques produits pour vous dépanner à l’arrivée (café, thé, sucre…)."
                  },
                  {
                      "name":  "La télé ne fonctionne pas  tout s\u0027éteint au bout de 3 minutes",
@@ -507,8 +507,8 @@ window.TRELLO_FAQ = {
                          "desc":  "Merci pour votre message.\n\nPouvez vous regarder la molette avec les numéros qui est dans le frigo et regarder si il n\u0027est pas éteint ? \n\nIl suffit probablement de remettre sur 4 au minimum. \n\nBelle journée à vous 🙏"
                      },
                      {
-                         "name":  "J\u0027ai besoin de sel poivre...",
-                         "desc":  "Bonjour,\n\nÀ votre arrivée, nous mettons à disposition un panier d’accueil comprenant les produits de base pour vous dépanner dès le début du séjour. Ensuite, comme indiqué dans l’annonce, il appartient aux voyageurs de racheter ce dont ils ont besoin selon leurs habitudes et leur consommation.\n\nBien à vous 🙏"
+                         "name":  "Sel, poivre, huile : à prévoir",
+                         "desc":  "Les condiments (sel, poivre, huile, vinaigre, épices) ne sont pas fournis : pensez à les apporter ou à les acheter sur place.\n\nLe panier d’accueil contient seulement quelques produits pour vous dépanner à l’arrivée (café, thé, sucre…)."
                      },
                      {
                          "name":  "Télévision",
@@ -551,8 +551,8 @@ window.TRELLO_FAQ = {
                          "desc":  "Merci pour votre message.\n\nPouvez vous regarder la molette avec les numéros qui est dans le frigo et regarder si il n\u0027est pas éteint ? \n\nIl suffit probablement de remettre sur 4 au minimum. \n\nBelle journée à vous 🙏"
                      },
                      {
-                         "name":  "J\u0027ai besoin de sel poivre...",
-                         "desc":  "Bonjour,\n\nÀ votre arrivée, nous mettons à disposition un panier d’accueil comprenant les produits de base pour vous dépanner dès le début du séjour. Ensuite, comme indiqué dans l’annonce, il appartient aux voyageurs de racheter ce dont ils ont besoin selon leurs habitudes et leur consommation.\n\nBien à vous 🙏"
+                         "name":  "Sel, poivre, huile : à prévoir",
+                         "desc":  "Les condiments (sel, poivre, huile, vinaigre, épices) ne sont pas fournis : pensez à les apporter ou à les acheter sur place.\n\nLe panier d’accueil contient seulement quelques produits pour vous dépanner à l’arrivée (café, thé, sucre…)."
                      }
                  ],
     "reserve":  [
@@ -587,8 +587,8 @@ window.TRELLO_FAQ = {
                       "desc":  "Bonjour,\n\nmerci pour votre message 🙏\n\nLa bouilloire électrique a toujours bien fonctionné est-ce que elle est bien dans sa base lorsque vous appuyez sur le bouton ?\n\nBelle journée à vous \n\nClaudine"
                   },
                   {
-                      "name":  "J\u0027ai besoin de sel poivre...",
-                      "desc":  "Bonjour,\n\nÀ votre arrivée, nous mettons à disposition un panier d’accueil comprenant les produits de base pour vous dépanner dès le début du séjour. Ensuite, comme indiqué dans l’annonce, il appartient aux voyageurs de racheter ce dont ils ont besoin selon leurs habitudes et leur consommation.\n\nBien à vous 🙏"
+                      "name":  "Sel, poivre, huile : à prévoir",
+                      "desc":  "Les condiments (sel, poivre, huile, vinaigre, épices) ne sont pas fournis : pensez à les apporter ou à les acheter sur place.\n\nLe panier d’accueil contient seulement quelques produits pour vous dépanner à l’arrivée (café, thé, sucre…)."
                   },
                   {
                       "name":  "Poubelle pour le verre ?",
