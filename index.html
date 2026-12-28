@@ -1829,7 +1829,7 @@ const APPART_INFO = {
     ascenseur: false,
     parking: 'Dans la rue (payant 1er mai → 30 sept + vacances Toussaint — 1re heure gratuite).',
     videoParking: 'https://www.youtube.com/watch?v=HVP1-x_L478',
-    equipements: ['Machine à laver','Lave-vaisselle','Douche','Machine à café (1 Senseo + 1 à filtre)','Plaque induction'],
+    equipements: ['Machine à laver','Lave-vaisselle','Douche','Machine à café (1 Senseo + 1 à filtre)','Plaque induction','📽️ Vidéoprojecteur sur le mur (Molotov, YouTube, Netflix) — pas de télé'],
     proximite: ['Casino','Plage grande roue (été)','Mini-golf','Golf','Visite des phoques'],
     transport: '15 min à pied de la gare routière'
   },
@@ -3215,6 +3215,41 @@ async function envoyerSignalement(){
           </ol>
         </div>
       </div>
+    ` : apKey === 'famille' ? `
+      <div class="faq-group">
+        <div class="faq-group-title"><span class="em">📽️</span> Vidéoprojecteur (pas de télé)</div>
+        <div class="card">
+          <div class="name">Comment regarder un film ou la télé</div>
+          <div class="meta">Il n'y a <strong>pas de télévision</strong> dans l'appartement : un <strong>vidéoprojecteur</strong> projette l'image <strong>directement sur le mur</strong> (pas d'écran à descendre). Une <strong>seule télécommande</strong> sert à tout.</div>
+          <ol style="margin:8px 0;padding-left:20px;font-size:14px;line-height:1.6">
+            <li>Allumez le vidéoprojecteur avec le bouton <strong>marche/arrêt</strong> ⏻ de la télécommande.</li>
+            <li>Attendez que l'écran d'accueil apparaisse sur le mur (avec les icônes des applications).</li>
+            <li>Ouvrez l'application de votre choix :
+              <ul style="margin:4px 0;padding-left:18px">
+                <li>📺 <strong>Molotov</strong> pour les chaînes de télé, puis l'onglet <strong>« Direct »</strong> ;</li>
+                <li>▶️ <strong>YouTube</strong> ;</li>
+                <li>🎬 <strong>Netflix</strong> (avec votre propre compte).</li>
+              </ul>
+            </li>
+          </ol>
+          <div class="meta" style="margin-top:8px;color:var(--gold-light);font-style:italic">💡 Pour éteindre : appuyez sur le bouton <strong>marche/arrêt</strong> ⏻ de la télécommande.</div>
+        </div>
+        <div class="card">
+          <div class="name">Naviguer facilement dans les menus (Netflix, profils…)</div>
+          <ol style="margin:8px 0;padding-left:20px;font-size:14px;line-height:1.6">
+            <li>Appuyez sur le bouton représentant une <strong>souris</strong> sur la télécommande, en maintenant éventuellement la pression <strong>quelques secondes</strong>.</li>
+            <li>Un <strong>curseur</strong> apparaît à l'écran : déplacez-le avec les <strong>flèches directionnelles</strong>.</li>
+            <li>Validez avec le bouton <strong>OK</strong>.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <div class="name">Connecter votre téléphone</div>
+          <div class="meta">Vérifiez que votre téléphone et le vidéoprojecteur sont connectés au <strong>même réseau WiFi</strong> : ${wifiTvNom}.</div>
+          <div style="background:#fff4e6;border:1px solid #e8a44a;border-left:4px solid #d4781f;border-radius:8px;padding:12px 14px;margin:12px 0;font-size:14px;line-height:1.5;color:#5c3a0e">
+            <strong style="color:#a85a14">⚠️ Bon à savoir :</strong> certaines plateformes (Netflix, Canal+, Paramount+…) <strong>bloquent le partage d'écran</strong> depuis un téléphone. Dans ce cas, ouvrez plutôt l'application <strong>directement sur le vidéoprojecteur</strong> et connectez-vous à votre compte.
+          </div>
+        </div>
+      </div>
     ` : '';
 
   // TV antenne hertzienne (pas de Molotov) : Jeanne + Évasion + Le Secret des Amants
@@ -3282,6 +3317,9 @@ async function envoyerSignalement(){
         ${wifiResetCard}
       </div>
     `;
+  } else if (apKey === 'famille') {
+    // Famille : PAS de télé, vidéoprojecteur HY300 / HY300 Pro sur le mur, 1 télécommande — Claudine 28/12/2026
+    molotovCard = projecteurCard;
   } else if (hasMolotov) {
     // Escapade : télécommande de la télé + télécommande de la clé Xiaomi (Molotov) — Claudine 23/10/2026
     const isXiaomi = apKey === 'escapade';
